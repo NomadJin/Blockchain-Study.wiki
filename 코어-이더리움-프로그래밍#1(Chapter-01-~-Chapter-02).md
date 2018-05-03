@@ -202,7 +202,21 @@ Enterprise Ethereum Alliance, 공개형 이더리움 플랫폼을 기업 및 조
 ***어카운트**
 
 1. 외부 소유 어카운트(EOA, Externally Owned Account)
+- 일반적으로 말하는 이러디움 사용자 어카운트
+- 개인 키(Private key)로 관리하며, 스마트 컨트랙트 실행 코드를 가지고 있지 않다.
+- 개인 키를 사용하여 전자 서명된 트랜잭션을 생성하고 실행함으로써 다른 EOA나 컨트랙트 어카운트에 메시지를 보낼 수 있다.
 
 2. 컨트랙트 어카운트(CA, Control Account)
+- 스마트 컨트랙트의 정식 용어가 바로 컨트랙트 어카운트다.
+- 오직 EOA나 다른 컨트랙트 코드에 의해서만 작동하고, 자신이 직접 새로운 트랜잭션을 실행할 수는 없다.
 
- 
+**어카운트 정보**
+```
+//패키지 : core/state, 파일명 : state_object.go
+type Account struct {
+	Nonce    uint64
+        Balance  *big.Int
+        Root     common.Hash        //머클 매트리시아 트리의 루트 해시
+        CodeHash []byte
+}
+```
