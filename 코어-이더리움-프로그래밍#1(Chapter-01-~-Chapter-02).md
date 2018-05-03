@@ -214,9 +214,9 @@ Enterprise Ethereum Alliance, 공개형 이더리움 플랫폼을 기업 및 조
 ```
 //패키지 : core/state, 파일명 : state_object.go
 type Account struct {
-	Nonce    uint64
-        Balance  *big.Int
-        Root     common.Hash        //머클 매트리시아 트리의 루트 해시
-        CodeHash []byte
+	Nonce    uint64             // 해당 어카운트로부터 보내진 트랜잭션 수, 0으로 시작
+        Balance  *big.Int           // 이더 자고
+        Root     common.Hash        // 머클 매트리시아 트리의 루트 해시(Keccak256 암호 해시)
+        CodeHash []byte             // 스마트 컨트랙트 바이트 코드 해시
 }
 ```
