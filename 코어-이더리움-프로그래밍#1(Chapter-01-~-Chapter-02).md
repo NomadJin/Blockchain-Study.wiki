@@ -220,3 +220,26 @@ type Account struct {
         CodeHash []byte             // 스마트 컨트랙트 바이트 코드 해시
 }
 ```
+
+**어카운트 생성**
+
+- 모든 이더리움 어카운트는 개인 키와 공개 키의 쌍으로 정의되며, 이 둘은 비대칭 키라고 한다.
+- 이더리움은 비대칭 암호호 알고리즘으로 256비트 ECDSA(타원형 곡선 방식)를 사용.
+
+**어카운트 상태**
+
+```
+// 패키지 : core/state, 파일명 : state_object.go
+type StateObject struct {
+        address  common.Address	       // 어드레스
+        addrHash common.Hash           // 어카운트 주소의 Keccak256 해시
+        data     Account               // 이더리움 어카운트
+	db       *StateDB              // 상태를 저장할 DBMS에 대한 포인터
+
+        // 쓰기용 캐시, 상태 값으로 필요한 데이터의 임시 저장 캐시
+        trie Trie                      // Tire 저장수
+        code Code                      // 컨트랙트의 바이트 코드
+...
+}
+```
+
