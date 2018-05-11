@@ -254,7 +254,7 @@ type StateObject struct {
 
 **블록체인 - 블록**
 
-어카운트에서 상태 전이를 유발하는 트랜잭션의 모든 관련 정보는 블로이라는 구조체에 저장된다. 이 블록들은 시간순으로 마치 체인처럼 서로 연결되어 있다. 이들 블록체인 P2P 네트워크와 동기화 트로토콜을 통해 모든 노드에게 전파되어 공유된다. 결국 블록체인이 공유 원장이다.
+어카운트에서 상태 전이를 유발하는 트랜잭션의 모든 관련 정보는 블록이라는 구조체에 저장된다. 이 블록들은 시간순으로 마치 체인처럼 서로 연결되어 있다. 이들 블록체인 P2P 네트워크와 동기화 트로토콜을 통해 모든 노드에게 전파되어 공유된다. 결국 블록체인이 공유 원장이다.
 
 이더리움 블록은 블록 헤더와 엉클 블록, 그리고 트랜잭션으로 구성된다. 또한 마이닝 작업의 난이도 등도 포함하고 있다.
 
@@ -269,4 +269,107 @@ type Block struct {
 }
 ```
 
-블룸 필터 : 트랜잭션 목록이나 해당 트랜잭션들에서 생성된 로그들이 중복 저장되는 것을 막고, 이들 정보를 쉽게 찾기 위해 사용하는 것이 블록의 256비트 블룸 필터(Bloom Filter)다. 이렇게 하면 로그를 직접 블록 내에 저장하지 않게 되므로 저장 공을 절약할 수 있다.
+블룸 필터 : 트랜잭션 목록이나 해당 트랜잭션들에서 생성된 로그들이 중복 저장되는 것을 막고, 이들 정보를 쉽게 찾기 위해 사용하는 것이 블록의 256비트 블룸 필터(Bloom Filter)다. 이렇게 하면 로그를 직접 블록 내에 저장하지 않게 되므로 저장 공간을 절약할 수 있다.
+
+**제네시스 블록**
+
+블록체인에서 첫 번째에 위치한 최초 블록을 말한다. 연결된 이전 블록이 없기 때문에 지난 블록을 참조할 수 없으며, 블록 넘버 또한 0이다. 또한, 어떤 트랜잭션도 포함하고 있지 않다.
+
+```
+type Genesis struct {
+	Config     *params.ChainConfig 
+	Nonce      uint64              // 블록 생성을 위한 마이닝 작업 시 사용되는 64비트 해시
+	Timestamp  uint64              // 해당 블록의 생성 시간
+	ExtraData  []byte              // 옵셩 항목, 최대 32비트 공간
+	GasLimit   uint64              // 현재 블록체인에서 블록당 가스 지출의 최댓값
+	Difficulty *big.Int            // 넌스값을 찾기 위한 마이닝 계산 시의 목표값이다.
+	Mixhash    common.Hash         // 넌스와 함께 마이닝 작업 시 블록 생성에 필요한 256비트 해시
+	Coinbase   common.Address      // 마이닝 작업 수행 후 보상과 트랜잭션 수행 대가를 전송할 어카운트 주소
+	Alloc      GenesisAlloc        // 일정 양의 이더를 특정 어카운트에 미리 할당할 수 있다.
+
+	// These fields are used for consensus tests. Please don't use them
+	// in actual genesis blocks.
+	Number     uint64      `json:"number"`
+	GasUsed    uint64      `json:"gasUsed"`
+	ParentHash common.Hash // 부모 블록 헤더의 Keccak256 암호 해시값. 제네시스 블록은 값이 0
+}
+```
+
+이더리움 네트워크에 연결된 이더리움 클라이언트는 같은 제네시스 블록을 갖고 있을때만 서로를 연결하고 블록들을 싱크한다.
+
+**엉클 블록**
+
+블록 생성에 성공하였고 검증에 오류가 없어서 이더리움 네트워크를 통해 다른 노드에 브로드 캐스팅 되었으나 다른 마이너가 생성한 다른 블록에 비해 난이도가 낮아 블록체인에는 등록되지 못한 블록을 말한다. 비트코인에서는 스테일 블록 혹은 고아 블록이라고 한다.
+
+엉클 블록이 많아지면 여러 문제를 일으킨다.
+1. 트랜잭션 처리 지연 : 두 명의 마이너가 동시에 채굴 시 정상 블록에 포함된 트랜잭션은 처리가 되는 반면, 엉클 블록 내에 트랜잭션은 즉시 처리되지 않는다.
+2. 컴퓨팅 파워의 낭비 문제 : 엉클 블록의 짧은 체인의 생성 과정은 불필요한 해시 계산을 위한 컴퓨팅 파워를 쓴셈이 된다.
+3. 보안 문제 : 엉클 블록 생성 후 다음 블록을 생성하면 평균 블록 생성 시간이 더 길어지기 때문에 블록 생성 후 난이도가 줄어들게 된다. 난이도가 줄어들면 블록 타임이 줄어들게 되고 컴퓨팅 파워가 큰 마이너의 영향력이 커지는 문제가 발생한다.
+
+
+**고스트 프로토콜**
+
+이더리움은 엉클 블록 문제를 고스트(GHOST, Greedy Heaviest Observed Subtree) 알고리즘 사용하여 해결한다. 블록 생성 시 정상 블록에 최대 2개의 어을 블록까지 추가하고 보상하여 엉클 블록의 문제를 해결한다.
+
+**블록체인**
+
+이더리움은 블록들을 시간순으로 서로 연결하여 블록체인을 구성한다. 앞 블록의 내용이 변경되면 뒤에 따라오는 모든 블록도 변경해야 하기 때문에 조작이나 위변조가 불가능한 불가역적 특성을 갖는다. 또한, 모든 트랜잭션에는 발생한 시간이 명시되기 때문에 해당 시점에 거래 사실을 명백히 확인할 수 있어서 거래 사실을 부인하지 못한다.
+
+```
+type BlockChain struct {
+	chainConfig *params.ChainConfig // Chain & network configuration
+	cacheConfig *CacheConfig        // Cache configuration for pruning
+
+	db     ethdb.Database // Low level persistent database to store final content in
+	triegc *prque.Prque   // Priority queue mapping block numbers to tries to gc
+	gcproc time.Duration  // Accumulates canonical block processing for trie dumping
+
+	hc            *HeaderChain
+	rmLogsFeed    event.Feed
+	chainFeed     event.Feed
+	chainSideFeed event.Feed
+	chainHeadFeed event.Feed
+	logsFeed      event.Feed
+	scope         event.SubscriptionScope
+	genesisBlock  *types.Block
+
+	mu      sync.RWMutex // global mutex for locking chain operations
+	chainmu sync.RWMutex // blockchain insertion lock
+	procmu  sync.RWMutex // block processor lock
+
+	checkpoint       int          // checkpoint counts towards the new checkpoint
+	currentBlock     atomic.Value // Current head of the block chain
+	currentFastBlock atomic.Value // Current head of the fast-sync chain (may be above the block chain!)
+
+	stateCache   state.Database // State database to reuse between imports (contains state cache)
+	bodyCache    *lru.Cache     // Cache for the most recent block bodies
+	bodyRLPCache *lru.Cache     // Cache for the most recent block bodies in RLP encoded format
+	blockCache   *lru.Cache     // Cache for the most recent entire blocks
+	futureBlocks *lru.Cache     // future blocks are blocks added for later processing
+
+	quit    chan struct{} // blockchain quit channel
+	running int32         // running must be called atomically
+	// procInterrupt must be atomically called
+	procInterrupt int32          // interrupt signaler for block processing
+	wg            sync.WaitGroup // chain processing wait group for shutting down
+
+	engine    consensus.Engine
+	processor Processor // block processor interface
+	validator Validator // block and state validator interface
+	vmConfig  vm.Config
+
+	badBlocks *lru.Cache // Bad block cache
+}
+```
+
+**블록체인 동기화와 라이트 체인**
+
+- 전체 동기화(Full Sync) : 전제 블록을 동기화. 제네시스 블록으로부터 블록 헤더들과 바디 등 모든 블록체인을 동기화하고 모든 항목의 유효성을 검증한다.
+- 빠른 동기화(Fast Sync) : 최근의 상태, 트랜잭션, 리시트 등을 포함하고 있는 블록 헤더만을 동기화한다.
+- 경량 동기화(Light Sync) : 현재 상태 정보만 동기화. 특정 세부 항목들의 검증이 필요할 경우 해당 세부 항목 값을 포함하고 있는 전체 정보를 다운로드하여 처리.
+
+LES(Light Ethereum Subprotocol) 는 블록의 헤더만 있고 추가 상세 정보는 필요할 때 다운로드할 수 있는 프로토콜이다.
+
+**머클 패트리시아 트리**
+
+블록체인의 크기가 계속해서 증가한다면 공유를 위해 많은 데이터를 동기화해야 하기 때문에 이더리움에서는 이를 개선하기 위해 머클 패트리시아 트리(Merkle Patricia Tree)라는 암호 해시 기반의 트리 자료구조를 사용한다. 트리 내의 모든 정보는 레벨DB(LevelDB)에 저장한다.
