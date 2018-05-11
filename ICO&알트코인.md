@@ -81,7 +81,9 @@
 ## Morpheus Laps
 **Blockchain Platform as a Service**
 
-Morpheus Labs 은 기업 기반의 블록체인 플랫폼 서비스 구축을 지향한다. 
+모피어스랩은 기업에 블록체인 솔루션을 제공하여 손쉽게 블록체인 플랫폼을 확장시킬 수 있도록 도와준다.
+싱가포르를 기반으로 한 ICO에다가 정보의 지원을 전폭적으로 받는 SG innovate 소속의 업체이다.
+
 
 
 ## Atonomi
@@ -132,6 +134,7 @@ Atonomi 는 IoT 장치들이 신뢰된 상호 운영이 가능하도록 제공�
 ### 3. 좋은 ICO를 고르는 방법
 - 허접한 네이버 블로그 홍보 / 톡발 홍보 / 밴드 홍보가 넘치는 ICO는 거른다
 - ICO Bench는 거른다 / 좋은 말만 하는 리뷰사이트도 거른다 : 그나마 나은 레이팅 사이트는 icodrops 이고 여러 해외 유료/무료 리뷰 사이트도 참고 필요
+- [https://cryptodiffer.com/](https://cryptodiffer.com/)
 - 기관투자를 따라가면 '어느정도' 맞는다**
  1) 크립토 펀드 : 프라이빗세일 단계에서 좋은 조건으로 ICO참여하는 기관들
 ![](https://github.com/NomadJin/gitTest/blob/master/image/%ED%81%AC%EB%A6%BD%ED%86%A0%ED%8E%80%EB%93%9C.JPG)
