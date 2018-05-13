@@ -156,3 +156,8 @@ Atonomi 는 IoT 장치들이 신뢰된 상호 운영이 가능하도록 제공�
 
 ## IoTeX
 
+
+## Eximchain
+
+[https://steemit.com/kr/@emperorfungi/eximchain-1](https://steemit.com/kr/@emperorfungi/eximchain-1)
+
