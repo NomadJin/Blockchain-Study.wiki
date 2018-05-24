@@ -24,3 +24,7 @@ Error: ENOENT: no such file or directory, mkdir 'c:\projects\node_example_200\no
 
 ## 166 express 모듈 - routher 미들웨어
 페이지 라우팅을 모듈로 분리하는 라우터 모듈화 기능 : [http://expressjs.com/ko/guide/routing.html](http://expressjs.com/ko/guide/routing.html)
+
+## 168 express 모듈 - cookie-parser 메들웨어
+
+쿠키란 인터넷 사용자가 어떠한 웹사이트를 방문 할 경우 그 사이트가 사용하고 있는 서버를 통해 인터넷 사용자의 컴퓨터에 저장되는 작은 기록 정보 파일이다.
