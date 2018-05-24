@@ -88,3 +88,10 @@ Error: ER_NOT_SUPPORTED_AUTH_MODE: Client does not support authentication protoc
     at Function.Module._load (module.js:493:3)
     at Function.Module.runMain (module.js:690:10)
 ```
+
+## 183 socket.io 클라이언트
+
+실시간 채팅 기능을 구현하기 위해서는 웹 소켓(Web Socket)을 사용해야 한다. 웹 소켓은 HTML5에서 사용하는 표준기술로 웹 소켓을 연결한 후 양방향으로 데이터를 주고받을 수 있다. 하지만 HTTP 프로토콜을 사용해서 연결하ㅣ 때문에 이 기술을 지원하지 않는 낮은 버전의 웹 브라우저에서는 사용할 수 없다. 하지만 Node.js에서는 socket.io 모듈을 사용하여 낮은 버전 브라우저에도 사용할 수 있다.
+
+
+
