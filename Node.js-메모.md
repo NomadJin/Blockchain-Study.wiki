@@ -59,6 +59,7 @@ TypeError: new_path must be a string or Buffer
 
 ## MySQL 연동 문제
 
+```
 [Running] node "c:\projects\node_example_200\nodejs_practice_01\178_MySQL_3.js"
 c:\projects\node_example_200\nodejs_practice_01\178_MySQL_3.js:21
     if (error) throw error;
@@ -86,3 +87,4 @@ Error: ER_NOT_SUPPORTED_AUTH_MODE: Client does not support authentication protoc
     at tryModuleLoad (module.js:501:12)
     at Function.Module._load (module.js:493:3)
     at Function.Module.runMain (module.js:690:10)
+```
