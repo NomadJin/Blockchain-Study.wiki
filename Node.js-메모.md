@@ -55,3 +55,34 @@ TypeError: new_path must be a string or Buffer
     at next (c:\projects\node_example_200\nodejs_practice_01\node_modules\express\lib\router\index.js:275:10)
     at Form.<anonymous> (c:\projects\node_example_200\nodejs_practice_01\node_modules\connect-multiparty\index.js:109:9)
 ```
+
+
+## MySQL 연동 문제
+
+[Running] node "c:\projects\node_example_200\nodejs_practice_01\178_MySQL_3.js"
+c:\projects\node_example_200\nodejs_practice_01\178_MySQL_3.js:21
+    if (error) throw error;
+               ^
+
+Error: ER_NOT_SUPPORTED_AUTH_MODE: Client does not support authentication protocol requested by server; consider upgrading MySQL client
+    at Handshake.Sequence._packetToError (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\protocol\sequences\Sequence.js:52:14)
+    at Handshake.ErrorPacket (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\protocol\sequences\Handshake.js:130:18)
+    at Protocol._parsePacket (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\protocol\Protocol.js:279:23)
+    at Parser.write (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\protocol\Parser.js:76:12)
+    at Protocol.write (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\protocol\Protocol.js:39:16)
+    at Socket.<anonymous> (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\Connection.js:103:28)
+    at Socket.emit (events.js:180:13)
+    at addChunk (_stream_readable.js:269:12)
+    at readableAddChunk (_stream_readable.js:256:11)
+    at Socket.Readable.push (_stream_readable.js:213:10)
+    --------------------
+    at Protocol._enqueue (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\protocol\Protocol.js:145:48)
+    at Protocol.handshake (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\protocol\Protocol.js:52:23)
+    at Connection.connect (c:\projects\node_example_200\nodejs_practice_01\node_modules\mysql\lib\Connection.js:130:18)
+    at Object.<anonymous> (c:\projects\node_example_200\nodejs_practice_01\178_MySQL_3.js:12:12)
+    at Module._compile (module.js:649:30)
+    at Object.Module._extensions..js (module.js:660:10)
+    at Module.load (module.js:561:32)
+    at tryModuleLoad (module.js:501:12)
+    at Function.Module._load (module.js:493:3)
+    at Function.Module.runMain (module.js:690:10)
