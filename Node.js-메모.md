@@ -21,3 +21,6 @@ Error: ENOENT: no such file or directory, mkdir 'c:\projects\node_example_200\no
     at Object.Module._extensions..js (module.js:660:10)
     at Module.load (module.js:561:32)
 ```
+
+## 166 express 모듈 - routher 미들웨어
+페이지 라우팅을 모듈로 분리하는 라우터 모듈화 기능 : [http://expressjs.com/ko/guide/routing.html](http://expressjs.com/ko/guide/routing.html)
