@@ -28,3 +28,30 @@ Error: ENOENT: no such file or directory, mkdir 'c:\projects\node_example_200\no
 ## 168 express 모듈 - cookie-parser 메들웨어
 
 쿠키란 인터넷 사용자가 어떠한 웹사이트를 방문 할 경우 그 사이트가 사용하고 있는 서버를 통해 인터넷 사용자의 컴퓨터에 저장되는 작은 기록 정보 파일이다.
+
+
+## 168 express 모듈 - connect-multipart 메들웨어
+
+```
+{ comment: 'tetsts', submit: 'upload' } { image: 
+   { fieldName: 'image',
+     originalFilename: 'IP.jpg',
+     path: 'c:\\projects\\node_example_200\\nodejs_practice_01\\upload\\S3zqWsdQvSZhhc0q583k_0hq.jpg',
+     headers: 
+      { 'content-disposition': 'form-data; name="image"; filename="IP.jpg"',
+        'content-type': 'image/jpeg' },
+     size: 258720,
+     name: 'IP.jpg',
+     type: 'image/jpeg' } }
+TypeError: new_path must be a string or Buffer
+    at Object.fs.rename (fs.js:778:11)
+    at app.post (c:\projects\node_example_200\nodejs_practice_01\169_express 모듈10.js:20:8)
+    at Layer.handle [as handle_request] (c:\projects\node_example_200\nodejs_practice_01\node_modules\express\lib\router\layer.js:95:5)
+    at next (c:\projects\node_example_200\nodejs_practice_01\node_modules\express\lib\router\route.js:137:13)
+    at Route.dispatch (c:\projects\node_example_200\nodejs_practice_01\node_modules\express\lib\router\route.js:112:3)
+    at Layer.handle [as handle_request] (c:\projects\node_example_200\nodejs_practice_01\node_modules\express\lib\router\layer.js:95:5)
+    at c:\projects\node_example_200\nodejs_practice_01\node_modules\express\lib\router\index.js:281:22
+    at Function.process_params (c:\projects\node_example_200\nodejs_practice_01\node_modules\express\lib\router\index.js:335:12)
+    at next (c:\projects\node_example_200\nodejs_practice_01\node_modules\express\lib\router\index.js:275:10)
+    at Form.<anonymous> (c:\projects\node_example_200\nodejs_practice_01\node_modules\connect-multiparty\index.js:109:9)
+```
