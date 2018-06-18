@@ -54,3 +54,15 @@ BitTorrent 와 Git 원리 알아보기
 에이전트가 없는 구조. 에이전트 관리에 신경을 쓰지 않아도 됨.
 SSH를 통해서 통신 함.
 
+### Quorum example
+
+Key enhancements over go-ethereum:
+
+* Privacy - Quorum supports private transactions and private contracts through public/private state separation and utilising Constellation, a peer-to-peer encrypted message exchange for directed transfer of private data to network participants
+* Alternative Consensus Mechanisms - with no need for POW/POS in a permissioned network, Quorum instead offers multiple consensus mechanisms that are more appropriate for consortium chains:
+* * Raft-based Consensus - a consensus model for faster blocktimes, transaction finality, and on-demand block creation
+* * Istanbul BFT - a PBFT-inspired consensus algorithm with transaction finality, by AMIS.
+* Peer Permissioning - node/peer permissioning using smart contracts, ensuring only known parties can join the network
+* Higher Performance - Quorum offers significantly higher performance than public geth
+
+### Quorum cakeshop
