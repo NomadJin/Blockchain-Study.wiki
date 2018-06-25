@@ -40,13 +40,13 @@ BitTorrent 와 Git 원리 알아보기
 
 탈중앙화된 암호화 원장 거래 네트워크 서버.
 
-- 검열 저항 거래 처리?
-- 빠르고, 효율적인 합의 알고리즘 : 1500 tps
-- 유한한 XRP 공급
-- 믿을만한 S/W 관리
-- 안전하고, 채택된 암호화
-- 스마트 컨트랙트를 위한 최신의 기능
-- 탈중앙화된 거래
+  * 검열 저항 거래 처리?
+  * 빠르고, 효율적인 합의 알고리즘 : 1500 tps
+  * 유한한 XRP 공급
+  * 믿을만한 S/W 관리
+  * 안전하고, 채택된 암호화
+  * 스마트 컨트랙트를 위한 최신의 기능
+  * 탈중앙화된 거래
 
 ### Ansible
 
@@ -60,8 +60,8 @@ Key enhancements over go-ethereum:
 
 * Privacy - Quorum supports private transactions and private contracts through public/private state separation and utilising Constellation, a peer-to-peer encrypted message exchange for directed transfer of private data to network participants
 * Alternative Consensus Mechanisms - with no need for POW/POS in a permissioned network, Quorum instead offers multiple consensus mechanisms that are more appropriate for consortium chains:
-* * Raft-based Consensus - a consensus model for faster blocktimes, transaction finality, and on-demand block creation
-* * Istanbul BFT - a PBFT-inspired consensus algorithm with transaction finality, by AMIS.
+  * Raft-based Consensus - a consensus model for faster blocktimes, transaction finality, and on-demand block creation
+  * Istanbul BFT - a PBFT-inspired consensus algorithm with transaction finality, by AMIS.
 * Peer Permissioning - node/peer permissioning using smart contracts, ensuring only known parties can join the network
 * Higher Performance - Quorum offers significantly higher performance than public geth
 
@@ -69,27 +69,37 @@ Key enhancements over go-ethereum:
 
 ## 2018 6/25 - 6/29
 
- 1. CloudZ managed 서비스 여부 확인(홍장헌 수석, 010-5158-5066, 내일 오전)
-   Bear Metal or VM 으로 환경을 구성할 확률이 높은데 Managed 되는 Incident Management 시스템이 있는지, 아니면 로드맵은 어떻게 되는지,
-   구성 환경 별 Matric은 어떻게 되는지(Iaas, Bluemix, BearMetal, VirtualMachine)
- 2. REST API의 Rate Limit 관련
-  - Request Pool 관리 필요
-  - https://community.apigee.com/articles/6490/nodejs-performance-tips-socket-pooling.html
-  - Queue Limit을 Nodejs 구현 가능
-  - https://medium.com/node-js-tips-tricks/implementing-a-job-queue-with-node-js-ffcfbc824b01  
- 3. Callback 함수 이해하기 + Smart contract Event 이해하기
-  - Event Handler(Solidity, Client code) 예제 찾아보기
- 4. Junit5 변화 찾아보기
-  - 기존 단위 테스트에서 Spring boot로 넘어오고 나서 통합테스트를 지향(어플리케이션 서버까지 같이 구동되기 때문에)
-  - mock object 테스트 
- 5. 이더리움 구조 이해하기
-  - Block 과 Transaction의 상세 구조 및 기존 이더리움 API 및 Geth의 구조 분석
+1. CloudZ managed 서비스 여부 확인(홍장헌 수석, 010-5158-5066, 내일 오전)
+   * Bear Metal or VM 으로 환경을 구성할 확률이 높은데 Managed 되는 Incident Management 시스템이 있는지, 아니면 로드맵은 어떻게 되는지,
+   * 구성 환경 별 Matric은 어떻게 되는지(Iaas, Bluemix, BearMetal, VirtualMachine)
 
- 6.  Annotation 이해하기
+2. REST API의 Rate Limit 관련
+
+  *  Request Pool 관리 필요
+  *  https://community.apigee.com/articles/6490/nodejs-performance-tips-socket-pooling.html
+  *  Queue Limit을 Nodejs 구현 가능
+  *  https://medium.com/node-js-tips-tricks/implementing-a-job-queue-with-node-js-ffcfbc824b01  
  
- 7. 스마트 컨트랙트 이해하기
-  - Smart contract detecting
-  - Smart contract parsing
-  - Data extract
+3. Callback 함수 이해하기 + Smart contract Event 이해하기
+
+  * Event Handler(Solidity, Client code) 예제 찾아보기
+ 
+4. Junit5 변화 찾아보기
+
+  * 기존 단위 테스트에서 Spring boot로 넘어오고 나서 통합테스트를 지향(어플리케이션 서버까지 같이 구동되기 때문에)
+  * mock object 테스트 
+ 
+5. 이더리움 구조 이해하기
+  * Block 과 Transaction의 상세 구조 및 기존 이더리움 API 및 Geth의 구조 분석
+
+ 
+6.  Annotation 이해하기
+ 
+ 
+7. 스마트 컨트랙트 이해하기
+  * Smart contract detecting
+  * Smart contract parsing
+  * Data extract
   
- 8. 프로비져닝 bootstrap 코드 살펴보기
+ 
+8. 프로비져닝 bootstrap 코드 살펴보기
