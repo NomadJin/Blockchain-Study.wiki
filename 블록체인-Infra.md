@@ -75,31 +75,31 @@ Key enhancements over go-ethereum:
 
 2. REST API의 Rate Limit 관련
 
-  *  Request Pool 관리 필요
-  *  https://community.apigee.com/articles/6490/nodejs-performance-tips-socket-pooling.html
-  *  Queue Limit을 Nodejs 구현 가능
-  *  https://medium.com/node-js-tips-tricks/implementing-a-job-queue-with-node-js-ffcfbc824b01  
+   *  Request Pool 관리 필요
+   *  https://community.apigee.com/articles/6490/nodejs-performance-tips-socket-pooling.html
+   *  Queue Limit을 Nodejs 구현 가능
+   *  https://medium.com/node-js-tips-tricks/implementing-a-job-queue-with-node-js-ffcfbc824b01  
  
 3. Callback 함수 이해하기 + Smart contract Event 이해하기
 
-  * Event Handler(Solidity, Client code) 예제 찾아보기
+   * Event Handler(Solidity, Client code) 예제 찾아보기
  
 4. Junit5 변화 찾아보기
 
-  * 기존 단위 테스트에서 Spring boot로 넘어오고 나서 통합테스트를 지향(어플리케이션 서버까지 같이 구동되기 때문에)
-  * mock object 테스트 
+   * 기존 단위 테스트에서 Spring boot로 넘어오고 나서 통합테스트를 지향(어플리케이션 서버까지 같이 구동되기 때문에)
+   * mock object 테스트 
  
 5. 이더리움 구조 이해하기
-  * Block 과 Transaction의 상세 구조 및 기존 이더리움 API 및 Geth의 구조 분석
+   * Block 과 Transaction의 상세 구조 및 기존 이더리움 API 및 Geth의 구조 분석
 
  
 6.  Annotation 이해하기
  
  
 7. 스마트 컨트랙트 이해하기
-  * Smart contract detecting
-  * Smart contract parsing
-  * Data extract
+   * Smart contract detecting
+   * Smart contract parsing
+   * Data extract
   
  
 8. 프로비져닝 bootstrap 코드 살펴보기
