@@ -103,3 +103,26 @@ Key enhancements over go-ethereum:
   
  
 8. 프로비져닝 bootstrap 코드 살펴보기
+
+
+## Grafana
+### Dashboard setting query
+
+1. Process
+ ```
+select blocked,running,sleeping,total,total_threads,zombies from processes where  host =~ /^$host$/ and $timeFilter
+```
+2. CPU
+```
+SELECT mean("usage_idle") FROM "cpu" WHERE "host" =~ /^$host$/ AND $timeFilter GROUP BY time($interval) fill(null)
+
+SELECT mean("usage_iowait") FROM "cpu" WHERE "host" =~ /^$host$/ AND $timeFilter GROUP BY time($interval) fill(null)
+
+SELECT mean("usage_user") FROM "cpu" WHERE "host" =~ /^$host$/ and $timeFilter GROUP BY time($interval) fill(null)
+
+SELECT mean("usage_system") FROM "cpu" WHERE "host" =~ /^$host$/ and $timeFilter GROUP BY time($interval) fill(null)
+```
+3. DISK
+```
+SELECT non_negative_derivative(mean("write_bytes"), 10s) FROM "diskio" WHERE "host" =~ /^$host$/  AND "name"= 'vda'  AND $timeFilter GROUP BY time($interval) fill(null)
+```
