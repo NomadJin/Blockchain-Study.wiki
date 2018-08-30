@@ -1,3 +1,15 @@
+## 소개
+
+### 블록체인이란?
+
+
+### 블록체인이 유용한 이유는?
+
+
+### Hyperledger Fabric이란?
+
+
+
 ## Hyperledger Fabric 기능
 
 Hyperledger Fabric은 모듈형 블록체인 구조로 엔터프라이즈급의 네트워크 보안, 확장성, 기밀성 및 성능을 제공하는 분산 원장 기술(DLT)을 구현한 것이다. 다음과 같은 블록체인 네트워크 기능들을 제공한다.
@@ -23,6 +35,21 @@ Hyperledger Fabric은 노드 유형별로 네트워크 역할을 할당한다. �
 ### 모듈형 설계
 
 Hyperledger Fabric은 네트워크 설계자에게 기능적 선택을 제공하는 모듈형 아키텍쳐를 구현한다. 예를 들어 ID, Ordering(합의) 및 암호화를 위한 특정 알고리즘은 모든 Hyperledger Fabric 네트워크에 연결할 수 있다. 그 결과 모든 산업 또는 공공 도메인이 채택할 수 있는 범용 블록체인 구조로, 시장과 규제 및 지리적 경계를 넘어서는 상호운용이 가능한 네트워크를 보장한다.
+
+## Hyperledger Fabric 모델
+
+### 자산
+
+### 체인코드
+
+### 원장 특징
+
+### 개인정보보호
+
+### 보안 및 멤버십 서비스
+
+### 합의
+
 
 ## Hyperledger Fabric Network
 ### Fabric Network란?
