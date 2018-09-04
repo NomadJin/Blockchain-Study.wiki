@@ -60,7 +60,10 @@ Mary Morris라는 당사자를 표현하는 인증서. Mary는 인증서의 `SUB
 
 ![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/identity.diagram.9.png)
 
+위의 예에서는, Mary는 개인키를 사용하여 메시지에 서명한다. 서명은 공캐 키를 사용하여 서명된 메시지를 보는 모든 사람이 확인할 수 있다.
+
 ### 인증 기관
+
 
 
 
@@ -69,5 +72,9 @@ Mary Morris라는 당사자를 표현하는 인증서. Mary는 인증서의 `SUB
 
 ### Fabric CA
 
+CA가 매우 중요하기 때문에 Fabric은 사용자가 형성하는 블록체인 네트워크에서 CA를 생성할 수 있도록 내장 CA 구성 요소를 제공한다. Fabric CA로 알려진 이 구성 요소는 X.509 인증서 형식의 Fabric 참여자의 디지털 ID를 관리할 수 있는 private root CA 제공자이다. Fabric CA는 Fabric의 루트 CA 요구 사항을 대상으로 하는 사용자 지정 CA이므로 기본적으로 브라우저에서 일반/자동 사용을 위한 SSL 인증서를 제공할 수 없다. 그러나 일부 CA는 테스트 환경에서도 ID를 관리하는데 사용되어야 하므로 Fabric CA를 사용하여 인증서를 제공하고 관리할 수 있다. 또한 공용/상용 루트 또는 중간 CA를 사용하여 식별 정보를 제공하는 것이 가능하고 완전 적합하다.
 
 ### 인증서 해지 목록
+
+CRL(Certificate Revocation List)은 이해하기 쉽다. 일종의 이유로 해지되어야 한다고 CA가 알고 있는 인증서에 대한 참조 목록일 뿐이다. 상점 시나리오를 상기 해보면 CRL은 도난당한 신용 카드 목록과 같을 것이다.
+
