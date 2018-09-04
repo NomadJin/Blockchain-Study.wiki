@@ -110,7 +110,7 @@ Fabric CA(인증기관) 조직이 네트워크에 인증할 인증서를 발행�
 
 ![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.1_1.png)
 
-### 네트워크 만들기
+### 네트워크 생성하기
 
 네트워크는 클라이언트, 피어, 채널 및 ordering 서비스를 포함한 컨소시엄 정의로 만들어진다. Ordering 서비스는 네트워크 내 채널에 대한 구성을 포함하기 때문에 네트워크 관리 지점이다. 각 채널의 구성에는 채널에 대한 정책과 각 채널 멤버의 정보(이 예에서는 X509루트 인증서)가 포함된다.
 
@@ -154,7 +154,7 @@ Fabric CA(인증기관) 조직이 네트워크에 인증할 인증서를 발행�
 
 ![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.7.png)
 
-### 시각적 어휘의 단순화
+### 시각적 표현의 단순화
 
 아래의 다이어그램에서 두개의 피어 노드에 연결된 두개의 클라이언트 어플리케이션과 한 채널의 ordering 서비스를 확인할 수 있다. 단 하나의 채널이 있기 때문에 이 예제에서는 하나의 논리적 원장이 있다. 이런 단일 채널의 경우 P1과 P2는 동일한 원장(L1) 및 스마트 컨트랙트(일명 체인코드(S4))를 가지게 된다.
 
@@ -162,7 +162,7 @@ Fabric CA(인증기관) 조직이 네트워크에 인증할 인증서를 발행�
 
 ### 다른 컨소시엄 정의 추가
 
-
+컨소시엄이 정의되어 기존 채널에 추가되면 채널 구성 수정 트랜잭션을 전송하여 채널 구성을 변경해야한다. 트랜잭션이 유효하면 ordering 서비스에서 새 구성 블록을 생성한다. 그런 다음 피어는 ordering 서비스에 의해 생성된 새 채널 구성 블록을 검증하고 새로운 블록이 유효하면 채널 구성을 변경한다. 채널 구성 변경 트랜잭션은 블록체인 네트워크 관리자가 호출한 시스템 체인코드에 의해 처리되며, 클라이언트 어플리케이션 트랜잭션 제안에 의한 호출이 아니라는 점에 유의.
 ![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.9.png)
 
 ### 새로운 채널 추가
@@ -173,14 +173,22 @@ Fabric CA(인증기관) 조직이 네트워크에 인증할 인증서를 발행�
 
 ### 다른 피어 추가
 
-
+이 예에서는 조직 3이 소유한 피어3(P3)이 채널2(C2)에 추가되었다. 네트워크에 여러 개의 ordering 서비스가 있을 수 있지만 여러 채널을 관리하는 단인 ordering 서비스도 있을 수 있다. 이 예에서 C2의 채널 정책은 C1의 정책과 분리된다. 피어3(P3)도 C2에서만 인증되므로 C1과 분리된다.
 
 ![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.11.png)
 
-### 여러 채널에 피어 연결
+### 피어를 여러 채널에 연결
 
+이 예에서는 피어2(P2)는 채널2(C2)에 연결되어있다. P2는 채널 C1과 C2 및 관련 트랜잭션이 비공개로 분리되어있다. 또한 클라이언트 어플리케이션 A3도 C1과 분리되어 있다. ordering 서비스는 모든 채널에 구성된 모든 노드의 정책 및 디지털 서명을 평가하여 네트워크 거번넌스 및 채널 분리를 유지한다.
 
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.12.png)
 
 ### 완전히 형성된 네트워크
 
+이번 네트워크는 여러 클라이언트 어플리케이션과 피어 및 단일 ordering 서비스에 연결된 채널을 포함하도록 개발되었다. 피어2(P2)는 채널 C1과 C2에 연결된 유일한 피어 노드로, 서로 분리되어 있고 각 데이터는 비공개로 관리된다. 여기엔 두 개의 논리적 원장이 있고, 하나는 C1 다른 하나는 C2 용이다.
 
+간단한 표현
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.13.png)
+
+더 나은 배치
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.14.png)
