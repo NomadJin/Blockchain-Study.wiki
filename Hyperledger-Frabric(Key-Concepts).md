@@ -104,14 +104,35 @@ RA, RB, RC, RD라는 조직은 Fabric 블록체인 네트워크에 공동으로 
 
 ### 네트워크 정책 및 ID
 
+Fabric CA(인증기관) 조직이 네트워크에 인증할 인증서를 발행한다. 네트워크에 하나 이상의 CA가 있을 수 있으며, 조직은 자체 CA를 사용하도록 선택할 수 있다. 또한, 컨소시엄에 속해 있는 조직의 클라이언트 어플리케이션은 인증서를 사용하여 트랜잭션 제안을 인증하고, 이것이 유효한 경우 피어들은 제안을 승인하고 트랜잭션을 커밋한다.
+
+다이어그램에 대한 설명은 다음과 같다. 네트워크 정책 NP1 및 ordering 서비스 O의 Fabric 네트워크 N이 있다. 채널 C1은 채널 정책 CP1에 의해 관리된다. 채널 C1은 컨소시엄 RARB에 의해 수립되었다. 채널 C1은 ordering 서비스 O 및 피어 P1 및 P2에 의해 관리되고 클라이언트 어플리케이션 A1 및 A2에는 C1에 대한 트랜잭션 권한이 부여된다. 클라이언트 어플리케이션 A1은 조직 RA가 소유한다.인증 기관 CA1은 조직 RA를 제공한다. 피어 P2는 채널 C1과 연결된 원장 L1 및 채널 C2와 연결된 원장 L2를 유지 관리한다. 피어 P2는 체인코드 S4 및 S5를 사용한다. Ordering 서비스 O의 orderer 노드는 조직 RD가 소유한다.
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.1_1.png)
 
 ### 네트워크 만들기
 
+네트워크는 클라이언트, 피어, 채널 및 ordering 서비스를 포함한 컨소시엄 정의로 만들어진다. Ordering 서비스는 네트워크 내 채널에 대한 구성을 포함하기 때문에 네트워크 관리 지점이다. 각 채널의 구성에는 채널에 대한 정책과 각 채널 멤버의 정보(이 예에서는 X509루트 인증서)가 포함된다.
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.2.png)
+
 ### 컨소시엄 정의
+
+컨소시엄은 두개 이상의 조직으로 구성된다. 컨소시엄은 서로간 비즈니스 거래가 필요한 조직에 의해 정의되며, 네트워크 관리 정책에 동의해야한다.
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.3.png)
 
 ### 컨소시엄을 위한 채널만들기
 
+채널은 네트워크의 구성 요소 및 또는 멤버 클라이언트 어플리케이션을 연결하는데 사용되는 통신 수단이다. 채널은 채널 구성의 유효성을 평가하는 ordering 서비스에서 구성 블록 생성으로 만들어진다. 채널은 데이터 격리 및 기밀성을 보장하므로 유용하다. 조직은 채널과 상호작용을 위해선 채널에 대한 인증을 받아야 한다. 채널은 구성된 정책에 의해 관리된다.
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.4.png)
+
 ### 피어 및 채널
+
+피어는 채널을 소유한 조직에 의해 채널에 연결되며 네트워크 내 채널에 여러 피어 노드가 있을 수 있다. 피어는 다음과 같은 여러 역할을 수행할 수 있다. 
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.5.png)
 
 ### 어플리케이션과 스마트 컨트랙트
 
