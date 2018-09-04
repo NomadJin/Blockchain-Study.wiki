@@ -118,7 +118,7 @@ Fabric CA(인증기관) 조직이 네트워크에 인증할 인증서를 발행�
 
 ### 컨소시엄 정의
 
-컨소시엄은 두개 이상의 조직으로 구성된다. 컨소시엄은 서로간 비즈니스 거래가 필요한 조직에 의해 정의되며, 네트워크 관리 정책에 동의해야한다.
+컨소시엄은 두개 이상의 조직으로 구성된다. 컨소시엄은 서로 비즈니스 거래가 필요한 조직에 의해 정의되며, 네트워크 관리 정책에 동의해야한다.
 
 ![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.3.png)
 
@@ -144,21 +144,42 @@ Fabric CA(인증기관) 조직이 네트워크에 인증할 인증서를 발행�
 
 ### 어플리케이션과 스마트 컨트랙트
 
-
+클라이언트 어플리케이션이 스마트 컨트랙트를 호출 하려면 스마트 컨트랙트 체인코드를 피어에 설치하고 인스턴스화 해야한다. 클라이언트 어플리케이션은 트랜잭션 제안이 생성되는 네트워크 외부의 유일한 장소이다. 클라이언트 어플리케이션에 의해 트랜잭션이 제안될 때, 스마트 컨트랙트는 원장 사본에 대해 스마트 컨트랙트의 실행을 시뮬레이션하고 제안 응답(승인)을 클라이언트 어플리케이션을 보내는 승인 피어들을 통해 호출된다. 클라이언트 어플리케이션은 이러한 응답을 트랜잭션으로 모아 ordering 서비스에 전파한다.
 
 ![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.6.png)
 
 ### 네트워크 확장
 
+네트워크 규모에 대한 이론적 한계는 없지만, 네트워크 확장에 따른 네트워크 처리량, 안정성 및 복원력을 최적화하는 데 도움이되는 설계를 고려하는 것이 중요하다. 네트워크 정책 평가와 가십 프로토콜 구현은 많은 수의 피어 노드를 수용하기 위해 잠재적 고려 사항이다.
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.7.png)
+
 ### 시각적 어휘의 단순화
+
+아래의 다이어그램에서 두개의 피어 노드에 연결된 두개의 클라이언트 어플리케이션과 한 채널의 ordering 서비스를 확인할 수 있다. 단 하나의 채널이 있기 때문에 이 예제에서는 하나의 논리적 원장이 있다. 이런 단일 채널의 경우 P1과 P2는 동일한 원장(L1) 및 스마트 컨트랙트(일명 체인코드(S4))를 가지게 된다.
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.8.png)
 
 ### 다른 컨소시엄 정의 추가
 
-### 새채널 추가
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.9.png)
+
+### 새로운 채널 추가
+
+조직은 채널을 구성하고 가입하며, 채널 구성을 변경하여 네트워크가 확장됨에 따라 조직을 추가할 수 있다. 네트워크에 새 채널을 추가할 때 채널 정책은 같은 네트워크에 구성된 다른 채널과 별로도 관리된다.
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.10.png)
 
 ### 다른 피어 추가
 
+
+
+![](https://hyperledger-fabric.readthedocs.io/en/release-1.2/_images/network.diagram.11.png)
+
 ### 여러 채널에 피어 연결
+
+
 
 ### 완전히 형성된 네트워크
 
