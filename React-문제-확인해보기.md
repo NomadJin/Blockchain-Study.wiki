@@ -1,3 +1,4 @@
+```
 <!-- VDOM 템플릿 구성-->
 <!DOCTYPE html>
 <html>
@@ -19,14 +20,21 @@
     class Mylist extends React.Component
     {
         render () {
-
+            
+            const tmpStr = this.props.items.split(',')
+            let tmpCon = []
+            for (let index = 0; index < 4; index++) {
+                tmpCon[index] = tmpStr[index] ;
+            }
+            console.log(tmpCon)
             return (
                 <div>
                     <h2>{this.props.title}</h2>
                     <ul>
-                        <li>{this.props.items.map( (index) => {
-                                return 
-                        }}</li>
+                        <li>{tmpCon[0]}</li>
+                        <li>{tmpCon[1]}</li>
+                        <li>{tmpCon[2]}</li>
+                        <li>{tmpCon[3]}</li>
                     </ul> 
                 </div>
             )
@@ -42,3 +50,4 @@
     </script>
 </body>
 </html>
+```
