@@ -68,6 +68,10 @@ Linux Foundation은 업계 간 블록체인 기술 개발을 위해 2015년 Hype
  
 **공유 원장**
 
+Hyperledger Fabric에는 world state와 트랜잭션 로그 두 가지 요소로 구성된 원장 서브시스템을 가지고 있다. 각 참여자는 자신이 속한 모든 Hyperledger Fabric 네트워크에 대한 원장 사본을 가지고 있다.
+
+World state 해당 시점의 원장 상태를 나타내는 구성 요소이다. 
+
 **스마트 컨트랙트**
 
 **Privacy**
